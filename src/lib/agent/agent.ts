@@ -94,24 +94,27 @@ export async function handleAgentQuery(params: { query: string }): Promise<Agent
   const query = params.query.trim();
   const queryLower = query.toLowerCase();
 
-  const intent = classifyIntent(query);
+  const intentStartedAt = nowMs();
+  const intent = await classifyIntent(query);
+  const intentDurationMs = durationMs(intentStartedAt);
 
   const steps: TraceStep[] = [];
   const sources: string[] = [];
   let apiCalls = 0;
   let ragChunks = 0;
 
-  // Step 1: Intent classification
+  // Step 1: Intent classification (Gemini 2.5 Flash)
   pushStep(
     steps,
     makeStep({
-      title: "Intent Classification",
+      title: "Intent Classification (Gemini)",
       status: "success",
-      durationMs: 0,
+      durationMs: intentDurationMs,
       logs: [
         { label: "Level", value: String(intent.level) },
         { label: "Keywords", value: intent.keywords.join(", ") || "-" },
         { label: "Confidence", value: `${Math.round(intent.confidence * 100)}%` },
+        { label: "Model", value: process.env.GEMINI_CHAT_MODEL ?? "gemini-2.5-flash" },
       ],
       details: { keywords: intent.keywords, level: intent.level },
     })
