@@ -1,0 +1,35 @@
+{
+  "name": "pokedex-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "ingest": "node scripts/ingest.mjs",
+    "gemini:models": "node scripts/gemini-models.mjs"
+  },
+  "dependencies": {
+    "next": "14.2.15",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "@supabase/supabase-js": "^2.42.0",
+    "@google/generative-ai": "^0.3.1",
+    "cheerio": "^1.0.0-rc.12",
+    "lucide-react": "^0.363.0",
+    "dotenv": "^16.4.5",
+    "clsx": "^2.1.0",
+    "tailwindcss": "^4.0.0",
+    "@tailwindcss/postcss": "^4.0.0",
+    "tailwind-merge": "^2.2.2"
+  },
+  "devDependencies": {
+    "typescript": "latest",
+    "@types/node": "latest",
+    "@types/react": "18.3.1",
+    "@types/react-dom": "18.3.0",
+    "eslint": "latest",
+    "eslint-config-next": "14.2.15"
+  }
+}
