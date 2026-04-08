@@ -16,7 +16,7 @@ function getFallbackModels(): string[] {
       .map((x) => x.trim())
       .filter(Boolean);
   }
-  return ["gemini-flash-latest"];
+  return [];
 }
 
 function withTimeout<T>(p: Promise<T>, timeoutMs: number): Promise<T> {
